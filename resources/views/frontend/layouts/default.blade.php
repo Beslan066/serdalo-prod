@@ -1068,7 +1068,10 @@
     transform: translateX(-50px);
   }
 
-
+.cm-single-description.text-base h3 {
+	font-size: 18px;
+	font-weight: 600; 
+}
 
 
 

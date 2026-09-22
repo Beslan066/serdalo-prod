@@ -491,6 +491,10 @@
                 border-color: var(--color-2-75);
             }
         }
+        .cm-single-description h3 {
+	font-size: 24px;
+	font-weight: 600;
+	}
     </style>
     <style type="text/tailwindcss">
         @layer components {
