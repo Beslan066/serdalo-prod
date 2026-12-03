@@ -118,24 +118,34 @@ class PostController extends Controller
     }
 
     public function newsSitemap()
-    {
-        $posts = Post::with(['file', 'thumb', 'tags'])
-            ->where('published_at', '>=', now()->subDays(2))
-            ->orderBy('published_at', 'desc')
-            ->get();
+{
+    $posts = Post::with(['file', 'thumb'])
+        ->where('status', 1) // Убедитесь, что указано правильное значение для опубликованных статей
+        ->whereBetween('published_at', [now()->subDays(2), now()])
+        ->orderBy('published_at', 'desc')
+        ->get();
 
-        $posts->transform(function($post) {
-            $post->published_at = \Carbon\Carbon::parse($post->published_at);
-            $post->formatted_date = $post->published_at->format('Y-m-d\TH:i:s\Z');
-            return $post;
-        });
+    $posts->transform(function ($post) {
+        $publishedAt = \Carbon\Carbon::parse($post->published_at, 'Europe/Moscow');
+        
+        // Используем формат ISO 8601 с реальным часовым поясом (+03:00), а не жесткую \Z
+        $post->formatted_date = $publishedAt->toIso8601String(); 
+        
+        // На случай, если в шаблоне используется lastmod
+        $post->formatted_updated = $post->updated_at 
+            ? \Carbon\Carbon::parse($post->updated_at, 'Europe/Moscow')->toIso8601String() 
+            : $post->formatted_date;
 
-        $content = view('frontend.v3.sitemaps.news', compact('posts'))->render();
+        return $post;
+    });
 
-        return Response::make($content, 200, [
-            'Content-Type' => 'application/xml'
-        ]);
-    }
+    $content = view('frontend.v3.sitemaps.news', compact('posts'))->render();
+
+    return response($content, 200, [
+        'Content-Type' => 'application/xml; charset=utf-8'
+    ]);
+}
+
 
 
 }

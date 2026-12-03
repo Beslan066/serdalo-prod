@@ -2,42 +2,53 @@
 
 @section('head')
     @parent
+    @php
+        $authorSchema = $post->author
+            ? [
+                '@type' => 'Person',
+                'name' => $post->author->title,
+                'url' => route('authors-index', $post->author->id),
+            ]
+            : [
+                '@type' => 'Organization',
+                'name' => 'Редакция газеты «Сердало»',
+                'url' => url('/'),
+            ];
+
+        $schemaData = [
+            '@context' => 'https://schema.org',
+            '@type' => 'NewsArticle',
+            'mainEntityOfPage' => [
+                '@type' => 'WebPage',
+                '@id' => route('post-single', $post->slug),
+            ],
+            'headline' => $post->title,
+            'description' => $post->lead,
+            'image' => $post->file && $post->file->full_preview_path 
+                ? [$post->file->full_preview_path] 
+                : [asset('frontend/img/default-news.png')],
+            'datePublished' => \Carbon\Carbon::parse($post->published_at, 'Europe/Moscow')->toIso8601String(),
+            'dateModified' => \Carbon\Carbon::parse($post->updated_at ?? $post->published_at, 'Europe/Moscow')->toIso8601String(),
+            'author' => $authorSchema,
+            'publisher' => [
+                '@type' => 'Organization',
+                'name' => 'Сердало',
+                'logo' => [
+                    '@type' => 'ImageObject',
+                    'url' => asset('frontend/img/logo.png'), // Обязательно загрузите PNG (600x60 px)
+                    'width' => 600,
+                    'height' => 60,
+                ],
+            ],
+            'articleSection' => $post->category->name ?? $post->tags->first()->title ?? 'Новости',
+        ];
+    @endphp
+
     <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "NewsArticle",
-          "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "{{ route('post-single', $post->slug) }}"
-  },
-  "headline": "{{ addslashes($post->title) }}",
-  "description": "{{ addslashes($post->lead) }}",
-  "image": {
-    "@type": "ImageObject",
-    "url": "{{ $post->file->full_preview_path ?? '' }}",
-    "width": 1200,
-    "height": 675
-  },
-  "datePublished": "{{ \Carbon\Carbon::parse($post->published_at)->toIso8601String() }}",
-  "dateModified": "{{ \Carbon\Carbon::parse($post->updated_at)->toIso8601String() }}",
-  "author": {
-    "@type": "Person",
-    "name": "{{ addslashes($post->author->title ?? 'Редакция газеты \"Сердало\"') }}"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Сердало",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "{{ asset('frontend/img/logo.svg') }}",
-      "width": 600,
-      "height": 60
-    }
-  },
-  "articleSection": "{{ $post->category->name ?? $post->tags->first()->title ?? 'Новости' }}"
-}
+        {!! json_encode($schemaData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
 @endsection
+
 
 @section('content')
     <div class="cm-single-page grid grid-cols-10 gap-5 news-single">

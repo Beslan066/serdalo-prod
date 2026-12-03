@@ -1,4 +1,32 @@
 @extends('frontend/v3/layouts/default')
+
+@if($author)
+@section('head')
+    @parent
+    @php
+        $profileSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'ProfilePage',
+            'mainEntity' => [
+                '@type' => 'Person',
+                'name' => $author->title,
+                'description' => strip_tags($author->description ?? 'Журналист газеты «Сердало»'),
+                'image' => $author->file->full_preview_path ?? asset('frontend/img/logo.png'),
+                'url' => route('authors-index', $author->id),
+                'worksFor' => [
+                    '@type' => 'Organization',
+                    'name' => 'Газета «Сердало»',
+                    'url' => url('/'),
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">
+        {!! json_encode($profileSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+    </script>
+@endsection
+@endif
+
 @section('content')
 <div class="">
     {{--

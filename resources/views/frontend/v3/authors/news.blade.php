@@ -14,7 +14,7 @@
                 </div>
             @endif
             <div class="">
-                <h3 class="text-4xl font-bold color-7">{{ $author->title }}</h3>
+                <h1 class="text-4xl font-bold color-7">{{ $author->title }}</h1>
                 @if($author->description)
                     <span class="font-semibold">{!! $author->description !!}</span>
                 @endif

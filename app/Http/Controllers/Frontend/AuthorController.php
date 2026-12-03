@@ -107,7 +107,7 @@ class AuthorController extends Controller
         ->when(!$this->is_default_locale, function($query) {
             $query->with('translation')->whereHas('translation');
         })
-        ->orderBy('id', 'desc')
+        ->orderBy('published_at', 'desc')
         ->paginate(10);
 
         if(session('frontend_version') != 'v1') {
