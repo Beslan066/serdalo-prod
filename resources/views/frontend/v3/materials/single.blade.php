@@ -38,7 +38,7 @@
 
                     @else
                         <div class="img-material-height">
-                            <img class="cm-aspect-4/3 lg:aspect-auto object-cover" src="{{ $material->file->full_preview_path }}" alt="">
+                            <img class="cm-aspect-4/3 lg:aspect-auto object-cover" src="{{ $material->file->full_preview_path }}" alt="{{ $material->title }}">
                         </div>
 
                         @if(isset($material->photo_title))

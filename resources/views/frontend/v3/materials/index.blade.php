@@ -1,4 +1,5 @@
 @extends('frontend/v3/layouts/default')
+
 @section('content')
 <div class="">
     <div class="mb-5">
