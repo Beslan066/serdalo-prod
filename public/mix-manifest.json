@@ -1,4 +1,6 @@
 {
     "/js/app.js": "/js/app.js",
-    "/css/app.css": "/css/app.css"
+    "/css/app.css": "/css/app.css",
+    "/css/app.min.css": "/css/app.min.css",
+    "/js/cdn.tailwind.min.js": "/js/cdn.tailwind.min.js"
 }

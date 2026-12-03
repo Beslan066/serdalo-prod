@@ -588,7 +588,6 @@
             font-weight: 800;
             font-style: normal;
         }
-
         @font-face {
             font-family: 'Inter';
             src: url('{{ asset("frontend/v3/assets/fonts/Inter/static/Inter-Black.ttf") }}');
@@ -1759,6 +1758,18 @@
                     </div>
                 </div>
             </div>
+            <div class="max-w-7xl mx-auto p-5 flex">
+                <!-- Yandex.Metrika informer -->
+                <a href="https://metrika.yandex.ru/stat/?id=76637436&amp;from=informer" target="_blank" rel="nofollow">
+                    <img src="https://informer.yandex.ru/informer/76637436/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+                        style="width:88px; height:31px; border:0;"
+                        alt="Яндекс.Метрика"
+                        title="Яндекс.Метрика: данные за сегодня (просмотры, визиты и уникальные посетители)"
+                        class="ym-advanced-informer" data-cid="76637436" data-lang="ru"/>
+                </a>
+                <!-- /Yandex.Metrika informer -->
+                 <a href="https://webmaster.yandex.ru/siteinfo/?site=https://serdalo.ru"><img width="88" height="31" alt="" border="0" border-radius="8" src="https://yandex.ru/cycounter?https://serdalo.ru&theme=light&lang=ru"/></a>
+            </div>
         </footer>
     </div>
 </div>
@@ -1994,28 +2005,6 @@
     crossorigin="anonymous"
 ></script>
 <script type="text/javascript">
-    (function (m, e, t, r, i, k, a) {
-        m[i] = m[i] || function () {
-            (m[i].a = m[i].a || []).push(arguments)
-        };
-        m[i].l = 1 * new Date();
-        for (var j = 0; j < document.scripts.length; j++) {
-            if (document.scripts[j].src === r) {
-                return;
-            }
-        }
-        k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-    })
-    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
-    ym(76637436, "init", {
-        clickmap: true,
-        trackLinks: true,
-        accurateTrackBounce: true,
-        webvisor: true
-    });
-
-    <!-- /Yandex.Metrika counter -->
 
     const searchBtn = document.querySelector('.js--open-search '),
         searchInput = document.querySelector('.search-form'),
@@ -2210,4 +2199,17 @@
         slidesContainer.scrollLeft -= slideWidth;
     });
 </script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+    ym(76637436, 'init', {webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/76637436" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </html>
